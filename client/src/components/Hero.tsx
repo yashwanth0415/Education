@@ -54,7 +54,7 @@ export default function Hero() {
       <div className="hero-veil" aria-hidden="true" />
       <div className="hero-copy wrap">
         <p className="hero-kicker"><span className="dot" />Hayasar Edumetrix</p>
-        <h1 className="hero-title">From concept to<br /><span className="gold-text">real instrument.</span></h1>
+        <h1 className="hero-title">From the concept of ... to<br /><span className="gold-text">real instrument.</span></h1>
         <p className="hero-sub">An AI tutor, virtual instrument labs and real analytical labs, joined into one journey from the first concept to the real instrument.</p>
         <div className="hero-ctas">
           <a href="#demo" className="btn-primary">Book a demo <Icon name="arrow" size={16} /></a>
