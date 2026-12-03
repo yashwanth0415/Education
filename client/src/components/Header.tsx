@@ -12,7 +12,7 @@ export function Logo() {
   );
 }
 
-export function Nav({ onAsk }: { onAsk: () => void }) {
+export function Nav({ onAsk, page = 'home' }: { onAsk: () => void; page?: 'home' | 'about-us' | 'register' | 'contact' }) {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
@@ -33,10 +33,18 @@ export function Nav({ onAsk }: { onAsk: () => void }) {
     };
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     window.addEventListener('scroll', onScroll, { passive: true });
+    update();
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [page]);
 
   useEffect(() => { stopScroll(open); }, [open]);
+
+  const isOn = (href: string) => {
+    const id = href.slice(1);
+    if (page === 'about-us' || page === 'register' || page === 'contact') return page === id;
+    if (id === 'top') return !active || active === 'top';
+    return active === id;
+  };
 
   return (
     <>
@@ -45,7 +53,7 @@ export function Nav({ onAsk }: { onAsk: () => void }) {
           <Logo />
           <ul className="nav-links">
             {NAV.map(n => (
-              <li key={n.href}><a href={n.href} className={active === n.href.slice(1) ? 'on' : ''}>{n.label}</a></li>
+              <li key={n.href}><a href={n.href} className={isOn(n.href) ? 'on' : ''}>{n.label}</a></li>
             ))}
           </ul>
           <div className="nav-r">

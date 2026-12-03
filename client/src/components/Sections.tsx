@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  NEWS, STATS, EDUOS_FEATURES, EDUOS_ALSO, CHAT, VR_MODULES, VR_STEPS, VR_WHY,
-  LAB_SECTORS, LAB_INSTRUMENTS, LAB_SLOTS, LAB_FOR, JOURNEY, PLAN, APPROACH, AUDIENCE, FAQ,
+  NEWS, STATS, EDUOS_ALSO, CHAT, VR_STEPS, VR_WHY,
+  LAB_SECTORS, LAB_INSTRUMENTS, LAB_SLOTS, JOURNEY, PLAN, APPROACH, AUDIENCE, FAQ,
 } from '../data/content';
 import { Eyebrow, Icon, Reveal, SplitHeading, useCountUp, useInView } from './ui';
 
@@ -94,16 +94,7 @@ export function EduOS() {
             {EDUOS_ALSO.map((a, i) => <Reveal as="li" key={a} delay={i * 0.06}><Icon name="check" size={15} />{a}</Reveal>)}
           </ul>
         </div>
-        <Reveal delay={0.15}><ChatDemo /></Reveal>
-      </div>
-      <div className="features">
-        {EDUOS_FEATURES.map((f, i) => (
-          <Reveal key={f.t} delay={(i % 4) * 0.08} className="feature">
-            <span className="f-ic"><Icon name={f.i} size={22} /></span>
-            <h4>{f.t}</h4>
-            <p>{f.d}</p>
-          </Reveal>
-        ))}
+          <Reveal delay={0.15}><ChatDemo /></Reveal>
       </div>
     </section>
   );
@@ -152,17 +143,6 @@ export function VRLabs() {
           </div>
           <Reveal delay={0.15}><VRRun /></Reveal>
         </div>
-        <Reveal className="modules">
-          <div className="mod-head"><span>Module</span><span>Status</span></div>
-          {VR_MODULES.map(m => (
-            <div key={m.name} className="mod">
-              <div><b>{m.name}</b><small>{m.full}</small></div>
-              <p>{m.note}</p>
-              <span className={`status ${m.ready ? 'ready' : 'dev'}`}>{m.ready ? 'Ready' : 'In development'}</span>
-            </div>
-          ))}
-          <p className="mod-foot">126+ further instruments and techniques on the roadmap · 10 modules in every yearly subscription.</p>
-        </Reveal>
       </div>
     </section>
   );
@@ -202,9 +182,6 @@ export function PhysicalLabs() {
           </div>
           <p className="bk-msg">{slot === null ? 'Choose a slot to preview booking.' : `Preview: ${inst} training on ${LAB_SLOTS[slot].d} at ${LAB_SLOTS[slot].t}. Book a demo to reserve real slots.`}</p>
         </Reveal>
-      </div>
-      <div className="for-grid">
-        {LAB_FOR.map((f, i) => <Reveal key={f.t} delay={i * 0.08} className="for"><b>{f.t}</b><span>{f.d}</span></Reveal>)}
       </div>
     </section>
   );

@@ -41,6 +41,8 @@ export function scrollToTarget(target: string | number, offset = 0) {
   else window.scrollTo({ top: el ? el.getBoundingClientRect().top + window.scrollY + offset : (target as number), behavior: 'smooth' });
 }
 
+const PAGE_HASHES = new Set(['top', 'about-us', 'register', 'contact']);
+
 /** Intercepts in-page anchor clicks so they use smooth scrolling. */
 export function bindAnchorLinks() {
   const onClick = (e: MouseEvent) => {
@@ -48,8 +50,27 @@ export function bindAnchorLinks() {
     if (!a) return;
     const href = a.getAttribute('href');
     if (!href || href === '#') return;
+    const id = href.slice(1);
     e.preventDefault();
-    scrollToTarget(href, href === '#top' ? 0 : -20);
+
+    // Page routes must update the hash so App can switch views
+    if (PAGE_HASHES.has(id)) {
+      if (window.location.hash !== href) window.location.hash = href;
+      else window.dispatchEvent(new HashChangeEvent('hashchange'));
+      requestAnimationFrame(() => scrollToTarget(0));
+      return;
+    }
+
+    const el = document.querySelector(href);
+    if (!el) {
+      // Section lives on home — switch page via hash, then scroll once mounted
+      window.location.hash = href;
+      window.setTimeout(() => scrollToTarget(href, -20), 80);
+      return;
+    }
+
+    if (window.location.hash !== href) history.pushState(null, '', href);
+    scrollToTarget(href, -20);
   };
   document.addEventListener('click', onClick);
   return () => document.removeEventListener('click', onClick);
