@@ -27,9 +27,9 @@ export const HERO_CHIPS = [
 ];
 
 export const HERO_SLIDES = [
-  { src: '/brand/hero-labs.png', alt: 'Modern analytical lab with amber glassware and precision instruments', label: 'Physical Labs' },
-  { src: '/brand/hero-vr.jpg', alt: 'Scientist using a VR headset with holographic analytical instrument modules', label: 'VR Labs' },
   { src: '/brand/hero-eduos.jpg', alt: 'Student learning with the EduOS AI tutor and holographic science lessons', label: 'EduOS' },
+  { src: '/brand/hero-vr.jpg', alt: 'Scientist using a VR headset with holographic analytical instrument modules', label: 'VR Labs' },
+  { src: '/brand/hero-labs.png', alt: 'Modern analytical lab with amber glassware and precision instruments', label: 'Physical Labs' },
 ];
 
 export const STATS = [
