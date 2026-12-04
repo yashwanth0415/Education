@@ -1,3 +1,4 @@
+import Hero from './Hero';
 import { Eyebrow, SplitHeading, Reveal } from './ui';
 import { PILLARS } from '../data/content';
 import { Approach, Audience, Faq } from './Sections';
@@ -5,6 +6,7 @@ import { Approach, Audience, Faq } from './Sections';
 export function AboutUs({ onAsk }: { onAsk: () => void }) {
   return (
     <>
+      <Hero />
       <section className="sec wrap" id="about-us">
         <div className="split-2">
           <div>

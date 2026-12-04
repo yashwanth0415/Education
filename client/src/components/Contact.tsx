@@ -101,7 +101,6 @@ export function Footer() {
           <div><h5>Company</h5><a href="#pillars">About</a><a href="#demo">For institutions</a><a href="#demo">Careers</a><a href="#demo">Contact</a></div>
           <div><h5>Legal</h5><a href="#top">Privacy policy</a><a href="#top">Terms of use</a><a href="#top">Refund policy</a><a href="#top">Cookie policy</a></div>
         </div>
-        <div className="f-word" aria-hidden="true">HAYASAR</div>
         <div className="f-bot"><span>© 2026 Hayasar Edumetrix. All rights reserved.</span><span>Learn · Experience · Perform</span><a href="mailto:support@hayasar.com">support@hayasar.com</a></div>
       </div>
     </footer>
