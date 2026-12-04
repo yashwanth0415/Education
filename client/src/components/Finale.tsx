@@ -40,8 +40,8 @@ export default function Finale() {
           <p className="fin-kicker">Learn · Experience · Perform</p>
           <h2 className="fin-title">One journey, from the first concept to the <span className="gold-text">real instrument.</span></h2>
           <div className="fin-ctas">
-            <a href="#demo" className="btn-primary">Book a live demo <Icon name="arrow" size={16} /></a>
-            <a href="#subscription" className="btn-ghost">See the yearly plan</a>
+            <a href="#/contact" className="btn-primary">Book a live demo <Icon name="arrow" size={16} /></a>
+            <a href="#/subscription" className="btn-ghost">See the plans</a>
           </div>
         </div>
       </div>

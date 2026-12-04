@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { findAnswer } from '../data/knowledge';
-import { scrollToTarget } from '../lib/scroll';
+
 import { Icon } from './ui';
 
 interface Msg { who: 'me' | 'bot'; text: string; link?: { href: string; label: string } | null }
 
-const SUGGESTIONS = ['What is EduOS?', 'Which VR modules are ready?', 'Who can use the physical labs?', 'What is in the yearly plan?', 'Can my college partner with you?'];
+const SUGGESTIONS = ['What is EduOS?', 'Which VR modules are ready?', 'Who can use the physical labs?', 'What plans are available?', 'Can my college partner with you?'];
 
 async function ask(message: string): Promise<{ answer: string; link?: { href: string; label: string } | null }> {
   try {
@@ -20,7 +20,7 @@ async function ask(message: string): Promise<{ answer: string; link?: { href: st
 }
 
 export default function AskEduOS({ open, setOpen }: { open: boolean; setOpen: (o: boolean) => void }) {
-  const [msgs, setMsgs] = useState<Msg[]>([{ who: 'bot', text: 'Hi, I am EduOS, the Hayasar AI tutor. Ask me about the three pillars, the VR modules, the physical labs or the yearly plan.' }]);
+  const [msgs, setMsgs] = useState<Msg[]>([{ who: 'bot', text: 'Hi, I am EduOS, the Hayasar AI tutor. Ask me about the three pillars, the VR modules, the physical labs or the plans.' }]);
   const [typing, setTyping] = useState(false);
   const [input, setInput] = useState('');
   const [showFab, setShowFab] = useState(false);
@@ -74,7 +74,7 @@ export default function AskEduOS({ open, setOpen }: { open: boolean; setOpen: (o
           {msgs.map((m, i) => (
             <div key={i} className={`ask-m ${m.who}`}>
               {m.text}
-              {m.link && <a href={m.link.href} onClick={e => { e.preventDefault(); setOpen(false); scrollToTarget(m.link!.href); }}>{m.link.label} →</a>}
+              {m.link && <a href={m.link.href} onClick={e => { e.preventDefault(); setOpen(false); window.location.hash = m.link!.href; }}>{m.link.label} →</a>}
             </div>
           ))}
           {typing && <div className="ask-m bot typing"><i /><i /><i /></div>}

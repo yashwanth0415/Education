@@ -1,48 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  NEWS, STATS, EDUOS_ALSO, CHAT, VR_STEPS, VR_WHY,
-  LAB_SECTORS, LAB_INSTRUMENTS, LAB_SLOTS, JOURNEY, PLAN, APPROACH, AUDIENCE, FAQ,
+  CHAT, VR_STEPS, VR_WHY, LAB_SECTORS, LAB_INSTRUMENTS, LAB_SLOTS, JOURNEY, APPROACH, AUDIENCE, FAQ,
 } from '../data/content';
-import { Eyebrow, Icon, Reveal, SplitHeading, useCountUp, useInView } from './ui';
-
-/* ------------------------------------------------------------------ Ticker */
-export function Ticker() {
-  const items = [...NEWS, ...NEWS];
-  return (
-    <section className="ticker" aria-label="Latest news">
-      <span className="ticker-tag">Latest</span>
-      <div className="ticker-mask">
-        <div className="ticker-track">
-          {items.map((n, i) => <span key={i}><Icon name="spark" size={12} />{n}</span>)}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------- Stats */
-function Stat({ value, suffix, label, run, delay }: { value: number; suffix: string; label: string; run: boolean; delay: number }) {
-  const v = useCountUp(value, run, 1600 + delay * 400);
-  return (
-    <div className="stat">
-      <div className="stat-v">{v}<span className="gold-text">{suffix}</span></div>
-      <p>{label}</p>
-    </div>
-  );
-}
-export function Stats() {
-  const [ref, inView] = useInView<HTMLDivElement>();
-  return (
-    <section className="stats wrap" aria-label="Hayasar in numbers">
-      <div ref={ref} className={`stats-grid reveal ${inView ? 'in' : ''}`}>
-        {STATS.map((s, i) => <Stat key={s.label} {...s} run={inView} delay={i} />)}
-      </div>
-    </section>
-  );
-}
+import { Eyebrow, Icon, Reveal, SplitHeading, useInView } from './ui';
 
 /* ------------------------------------------------------------------- EduOS */
-function ChatDemo() {
+export function ChatDemo() {
   const [ref, inView] = useInView<HTMLDivElement>({ rootMargin: '0px 0px -25% 0px' });
   const [shown, setShown] = useState(0);
   const [typing, setTyping] = useState(false);
@@ -81,27 +44,8 @@ function ChatDemo() {
   );
 }
 
-export function EduOS() {
-  return (
-    <section className="sec wrap" id="eduos">
-      <div className="split-2">
-        <div>
-          <Eyebrow no="01">EduOS · AI tutor</Eyebrow>
-          <SplitHeading text="A personal AI tutor for" accent="every student." />
-          <Reveal as="p" className="lead">EduOS is an AI-powered educational operating system. It adapts to each learner, explains concepts step by step and connects theory with practice, so every student becomes confident, skilled and ready for industry.</Reveal>
-          <Reveal className="built-on"><span>Built on</span>RAG, LLM and SLM technology · NEP 2020 and PARAKH aligned</Reveal>
-          <ul className="also">
-            {EDUOS_ALSO.map((a, i) => <Reveal as="li" key={a} delay={i * 0.06}><Icon name="check" size={15} />{a}</Reveal>)}
-          </ul>
-        </div>
-          <Reveal delay={0.15}><ChatDemo /></Reveal>
-      </div>
-    </section>
-  );
-}
-
 /* --------------------------------------------------------------------- VR */
-function VRRun() {
+export function VRRun() {
   const [ref, inView] = useInView<HTMLDivElement>({ rootMargin: '0px 0px -20% 0px' });
   const [done, setDone] = useState(0);
   useEffect(() => {
@@ -128,46 +72,32 @@ function VRRun() {
   );
 }
 
-export function VRLabs() {
+export function VRWhy() {
   return (
-    <section className="sec vr-sec" id="vr">
-      <div className="wrap">
-        <div className="split-2 rev">
-          <div>
-            <Eyebrow no="02">VR Analytical Instrument Modules</Eyebrow>
-            <SplitHeading text="Run real instruments in" accent="virtual reality." />
-            <Reveal as="p" className="lead">Immersive, interactive virtual labs where students operate analytical instruments step by step on a VR headset such as Meta Quest. Each module copies the real workflow, from sample preparation to result interpretation.</Reveal>
-            <div className="why">
-              {VR_WHY.map((w, i) => <Reveal key={w.t} delay={i * 0.08} className="why-i"><b>{w.t}</b><span>{w.d}</span></Reveal>)}
-            </div>
-          </div>
-          <Reveal delay={0.15}><VRRun /></Reveal>
-        </div>
-      </div>
-    </section>
+    <div className="why">
+      {VR_WHY.map((w, i) => <Reveal key={w.t} delay={i * 0.08} className="why-i"><b>{w.t}</b><span>{w.d}</span></Reveal>)}
+    </div>
   );
 }
 
 /* ----------------------------------------------------------- Physical labs */
-export function PhysicalLabs() {
+export function LabSectors() {
+  return (
+    <Reveal className="sectors">
+      <div><small>Piloting now</small>{LAB_SECTORS.now.map(s => <span key={s} className="chip on">{s}</span>)}</div>
+      <div><small>Expanding next</small>{LAB_SECTORS.next.map(s => <span key={s} className="chip">{s}</span>)}</div>
+    </Reveal>
+  );
+}
+
+export function LabBooking() {
   const [inst, setInst] = useState('HPLC');
   const [slot, setSlot] = useState<number | null>(null);
   return (
-    <section className="sec wrap" id="labs">
-      <div className="split-2">
-        <div>
-          <Eyebrow no="03">Physical Analytical Labs</Eyebrow>
-          <SplitHeading text="Real instruments." accent="Real lab experience." />
-          <Reveal as="p" className="lead">A planned network of fully equipped, industry-standard labs across India, built to close the gap left by colleges without proper equipment and procedures. Students, researchers, job seekers and faculty book training slots online.</Reveal>
-          <Reveal className="sectors">
-            <div><small>Piloting now</small>{LAB_SECTORS.now.map(s => <span key={s} className="chip on">{s}</span>)}</div>
-            <div><small>Expanding next</small>{LAB_SECTORS.next.map(s => <span key={s} className="chip">{s}</span>)}</div>
-          </Reveal>
-        </div>
-        <Reveal delay={0.15} className="booking">
+    <div className="booking">
           <div className="bk-top"><span className="live"><i />Pilot lab · open</span></div>
           <h4>Hayasar Analytical Lab</h4>
-          <p className="bk-sub">Hands-on instrument training · 2 trainings in every yearly subscription</p>
+          <p className="bk-sub">Hands-on instrument training</p>
           <div className="bk-inst">
             {LAB_INSTRUMENTS.map(i => <button key={i} className={inst === i ? 'on' : ''} onClick={() => setInst(i)}>{i}</button>)}
           </div>
@@ -181,9 +111,7 @@ export function PhysicalLabs() {
             ))}
           </div>
           <p className="bk-msg">{slot === null ? 'Choose a slot to preview booking.' : `Preview: ${inst} training on ${LAB_SLOTS[slot].d} at ${LAB_SLOTS[slot].t}. Book a demo to reserve real slots.`}</p>
-        </Reveal>
-      </div>
-    </section>
+        </div>
   );
 }
 
@@ -222,37 +150,6 @@ export function Journey() {
               <p>{s.d}</p>
             </Reveal>
           ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------ Subscription */
-function PlanItem({ n, u, t, d, run, i }: { n: number; u: string; t: string; d: string; run: boolean; i: number }) {
-  const v = useCountUp(n, run, 1400 + i * 300);
-  return (
-    <div className="plan-i">
-      <div className="plan-n">{v}<small>{u}</small></div>
-      <h4>{t}</h4>
-      <p>{d}</p>
-    </div>
-  );
-}
-export function Subscription() {
-  const [ref, inView] = useInView<HTMLDivElement>();
-  return (
-    <section className="sec wrap" id="subscription">
-      <div className="plan" ref={ref}>
-        <div className="plan-glow" />
-        <div className="plan-head">
-          <Eyebrow>Yearly subscription</Eyebrow>
-          <SplitHeading text="All three pillars" accent="in one plan." />
-          <Reveal as="p" className="lead">One subscription takes a learner through the full Hayasar journey: learn with EduOS, practise in VR, then train on real instruments.</Reveal>
-          <Reveal className="plan-ctas"><a href="#demo" className="btn-primary">Request pricing <Icon name="arrow" size={16} /></a><span>Plans for institutions</span></Reveal>
-        </div>
-        <div className="plan-grid">
-          {PLAN.map((p, i) => <PlanItem key={p.t} {...p} run={inView} i={i} />)}
         </div>
       </div>
     </section>

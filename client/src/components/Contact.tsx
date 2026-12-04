@@ -97,9 +97,8 @@ export function Footer() {
             <Logo />
             <p>EduOS AI tutor, VR Analytical Instrument Modules and Physical Analytical Labs, on one learning journey.</p>
           </div>
-          <div><h5>Pillars</h5><a href="#eduos">EduOS</a><a href="#vr">VR instrument modules</a><a href="#labs">Physical labs</a><a href="#subscription">Subscription</a></div>
-          <div><h5>Company</h5><a href="#pillars">About</a><a href="#demo">For institutions</a><a href="#demo">Careers</a><a href="#demo">Contact</a></div>
-          <div><h5>Legal</h5><a href="#top">Privacy policy</a><a href="#top">Terms of use</a><a href="#top">Refund policy</a><a href="#top">Cookie policy</a></div>
+          <div><h5>Pillars</h5><a href="#/eduos">EduOS</a><a href="#/vr">VR instrument modules</a><a href="#/labs">Physical labs</a></div>
+          <div><h5>Company</h5><a href="#/about">About</a><a href="#/subscription">Subscription</a><a href="#/contact">Contact</a></div>
         </div>
         <div className="f-bot"><span>© 2026 Hayasar Edumetrix. All rights reserved.</span><span>Learn · Experience · Perform</span><a href="mailto:support@hayasar.com">support@hayasar.com</a></div>
       </div>

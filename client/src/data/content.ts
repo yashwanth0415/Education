@@ -1,23 +1,14 @@
 /* All homepage copy, taken from the Hayasar Edumetrix website. */
 
 export const NAV = [
-  { href: '#top', label: 'Home' },
-  { href: '#about-us', label: 'About Us' },
-  { href: '#eduos', label: 'EduOS' },
-  { href: '#vr', label: 'VR Labs' },
-  { href: '#labs', label: 'Physical Labs' },
-  { href: '#subscription', label: 'Subscription' },
-  { href: '#contact', label: 'Contact' },
-  { href: '#register', label: 'Register' },
-];
-
-export const NEWS = [
-  'Pilot Physical Analytical Labs are open for life sciences and pharmacy training',
-  'VR modules ready for demo: HPLC, ATR/FTIR, UV-Visible and Microbiology',
-  'Coming next in VR: dissection of 5 animals and human anatomy',
-  'EduOS now teaches in multiple regional languages, aligned to NEP 2020 and PARAKH',
-  'One yearly plan: 12 months of EduOS, 10 VR modules and 2 real-lab trainings',
-  'Colleges and universities: book a live demo of all three pillars',
+  { href: '#/', label: 'Home' },
+  { href: '#/about', label: 'About Us' },
+  { href: '#/eduos', label: 'EduOS' },
+  { href: '#/vr', label: 'VR Labs' },
+  { href: '#/labs', label: 'Physical Labs' },
+  { href: '#/subscription', label: 'Subscription' },
+  { href: '#/contact', label: 'Contact' },
+  { href: '#/register', label: 'Register' },
 ];
 
 export const HERO_CHIPS = [
@@ -32,36 +23,27 @@ export const HERO_SLIDES = [
   { src: '/brand/hero-labs.png', alt: 'Modern analytical lab with amber glassware and precision instruments', label: 'Physical Labs' },
 ];
 
-export const STATS = [
-  { value: 3, suffix: '', label: 'Core pillars, one journey' },
-  { value: 4, suffix: '', label: 'VR instrument labs ready for demo' },
-  { value: 126, suffix: '+', label: 'Instruments and techniques planned' },
-  { value: 15, suffix: '', label: 'Bacteria samples in the micro lab' },
-  { value: 12, suffix: '', label: 'Months of EduOS every year' },
-  { value: 2, suffix: '', label: 'Real-lab trainings every year' },
-];
-
 export const PILLARS = [
   {
-    no: '01', verb: 'Learn', title: 'EduOS', href: '#eduos', clip: 'learn',
+    no: '01', verb: 'Learn', title: 'EduOS', href: '#/eduos', clip: 'learn',
     headline: 'A personal AI tutor for every student.',
     text: 'A digital professor that teaches, explains step by step and solves doubts 24/7, aligned to NEP 2020 and PARAKH, in regional languages.',
     chips: ['Digital Professor avatar', 'Doubt solving, 24/7', 'Regional languages', 'NEP 2020 & PARAKH'],
-    incl: '12 months of EduOS in every yearly subscription', cta: 'Explore EduOS',
+    incl: 'Included in every plan', cta: 'Explore EduOS',
   },
   {
-    no: '02', verb: 'Experience', title: 'VR Analytical Instrument Modules', href: '#vr', clip: 'experience',
+    no: '02', verb: 'Experience', title: 'VR Analytical Instrument Modules', href: '#/vr', clip: 'experience',
     headline: 'Run real instruments in virtual reality.',
     text: 'Run real analytical instruments step by step on a VR headset such as Meta Quest, from sample preparation to result interpretation, with 126+ instruments and techniques on the roadmap.',
     chips: ['HPLC', 'ATR / FTIR', 'UV-Visible', 'Microbiology'],
-    incl: '10 VR instrument modules in every yearly subscription', cta: 'Explore VR modules',
+    incl: 'Included in the VR plans', cta: 'Explore VR modules',
   },
   {
-    no: '03', verb: 'Perform', title: 'Physical Analytical Labs', href: '#labs', clip: 'perform',
+    no: '03', verb: 'Perform', title: 'Physical Analytical Labs', href: '#/labs', clip: 'perform',
     headline: 'Real instruments. Real lab experience.',
     text: 'A planned network of fully equipped labs where students, researchers, job seekers and faculty book slots to train on real HPLC, FTIR and UV-Vis instruments.',
     chips: ['Pilot labs open', 'Life sciences', 'Pharmacy', 'Book slots online'],
-    incl: '2 physical instrument trainings in every yearly subscription', cta: 'Explore the labs',
+    incl: 'Included in the complete plan and the group bundle', cta: 'Explore the labs',
   },
 ];
 
@@ -134,11 +116,23 @@ export const JOURNEY = [
   { t: 'Perform it for real', d: 'Do the same practical on a real instrument in a Hayasar physical lab.' },
 ];
 
-export const PLAN = [
-  { n: 12, u: 'months', t: 'EduOS subscription', d: 'Your personal AI tutor, all year.' },
-  { n: 10, u: 'modules', t: 'VR instrument practice', d: 'Ten instrument modules on a VR headset.' },
-  { n: 2, u: 'trainings', t: 'Physical lab practice', d: 'Two real-instrument trainings in a Hayasar lab.' },
+export const PLANS: { name: string; featured?: boolean; features: { t: string; state: 'yes' | 'later' | 'no' }[] }[] = [
+  { name: 'AI EduOS + VR + Physical Lab', features: [
+    { t: 'AI EduOS tutor', state: 'yes' }, { t: 'VR instrument modules', state: 'yes' }, { t: 'Physical analytical lab', state: 'yes' }] },
+  { name: 'AI EduOS + VR', featured: true, features: [
+    { t: 'AI EduOS tutor', state: 'yes' }, { t: 'VR instrument modules', state: 'yes' }, { t: 'Physical lab access available later', state: 'later' }] },
+  { name: 'AI EduOS', features: [
+    { t: 'AI EduOS tutor', state: 'yes' }, { t: 'VR instrument modules not included', state: 'no' }, { t: 'Physical lab not available', state: 'no' }] },
 ];
+
+export const BUNDLE = {
+  students: 5,
+  items: [
+    { n: 1, t: 'VR headset' },
+    { n: 2, t: 'Months of AI EduOS' },
+    { n: 2, t: 'Physical labs' },
+  ],
+};
 
 export const APPROACH = [
   { w: 'Feel.', d: 'See the science come alive with a digital professor, generated visuals and immersive VR.' },
@@ -156,7 +150,7 @@ export const AUDIENCE = [
 
 export const FAQ = [
   { q: 'What is Hayasar Edumetrix?', a: 'Hayasar Edumetrix brings together three pillars of science education: EduOS, an AI-powered tutor and educational operating system; VR Analytical Instrument Modules for immersive lab practice; and a network of Physical Analytical Labs for training on real instruments.' },
-  { q: 'What is included in the yearly subscription?', a: 'Each yearly subscription includes 12 months of EduOS, practice on 10 VR instrument modules, and 2 instrument trainings in a Hayasar physical lab.' },
+  { q: 'What subscription plans are available?', a: 'Single students can choose a one-month plan: AI EduOS with VR and the physical lab; AI EduOS with VR, with physical lab access later; or AI EduOS only. A bundle for a group of 5 students includes 1 VR headset, 2 months of AI EduOS and 2 physical labs.' },
   { q: 'Which VR instrument modules are ready today?', a: 'HPLC, ATR/FTIR (including KBr pellet preparation), UV-Visible spectroscopy and a Microbiology lab (Gram staining, Zone of Inhibition and MIC with 15 bacteria samples) are ready for demo and installation. Dissection of 5 animals and Human Anatomy are in development, with 126+ instruments and techniques on the roadmap.' },
   { q: 'Which VR headsets are supported?', a: 'The modules run on VR headsets such as Meta Quest and other brands. Institutions can talk to us about headset options during a demo.' },
   { q: 'Is EduOS aligned with NEP 2020 and PARAKH?', a: 'Yes. EduOS delivers curriculum-aligned learning that follows NEP 2020 and PARAKH, in multiple regional languages, and keeps a cloud-based academic record from Class 8 to PhD.' },

@@ -41,11 +41,11 @@ export function Register() {
           <form onSubmit={submit} noValidate>
             <h3 className="card-title">Create Account</h3>
             <div className="f-row">
-              <label className={errors.name ? 'err' : ''}><input name="name" value={formData.name} onChange={handleChange} required autoComplete="name" /></label>
+              <label className={errors.name ? 'err' : ''}>Full name<input name="name" value={formData.name} onChange={handleChange} required autoComplete="name" />{errors.name && <em>{errors.name}</em>}</label>
             </div>
             <div className="f-row two">
-              <label className={errors.email ? 'err' : ''}><input name="email" value={formData.email} onChange={handleChange} type="email" required autoComplete="email" /></label>
-              <label className={errors.password ? 'err' : ''}><input name="password" value={formData.password} onChange={handleChange} type="password" required autoComplete="new-password" /></label>
+              <label className={errors.email ? 'err' : ''}>Email<input name="email" value={formData.email} onChange={handleChange} type="email" required autoComplete="email" />{errors.email && <em>{errors.email}</em>}</label>
+              <label className={errors.password ? 'err' : ''}>Password<input name="password" value={formData.password} onChange={handleChange} type="password" required autoComplete="new-password" />{errors.password && <em>{errors.password}</em>}</label>
             </div>
             <label className={errors.role ? 'err' : ''}>I am a
               <select name="role" value={formData.role} onChange={handleChange} className={errors.role ? 'err' : ''}>
