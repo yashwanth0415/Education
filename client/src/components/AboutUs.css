@@ -1,0 +1,216 @@
+/* About page — editorial statement hero */
+.about-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: min(790px, 100svh);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(142px, 15vw, 190px) 0 clamp(76px, 9vw, 118px);
+  background:
+    radial-gradient(ellipse 48% 58% at 86% 42%, rgba(37, 99, 235, 0.16), transparent 72%),
+    radial-gradient(ellipse 42% 58% at 4% 100%, rgba(242, 193, 78, 0.08), transparent 70%),
+    linear-gradient(135deg, #070a12 0%, #0b1220 58%, #080b13 100%);
+}
+.about-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: .22;
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(90deg, #000, transparent 88%);
+}
+.about-hero-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(360px, .96fr);
+  align-items: center;
+  gap: clamp(46px, 7vw, 104px);
+}
+.about-crumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--dim);
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: clamp(30px, 4vw, 48px);
+}
+.about-crumb a { color: var(--muted); transition: color .25s; }
+.about-crumb a:hover { color: var(--gold-l); }
+.about-crumb span:last-child { color: var(--gold-l); }
+.about-crumb i { width: 18px; height: 1px; background: var(--gold-d); }
+.about-hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--gold-l);
+  font-size: 12px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+.about-hero-kicker::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+.about-hero-title {
+  max-width: 760px;
+  font-family: var(--head);
+  font-size: clamp(42px, 5.8vw, 82px);
+  line-height: 1.045;
+  font-weight: 500;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.about-hero-title em {
+  color: var(--gold-l);
+  font-style: normal;
+}
+.about-hero-copy {
+  max-width: 560px;
+  color: var(--muted);
+  font-size: clamp(15.5px, 1.15vw, 17.5px);
+  line-height: 1.8;
+  margin-top: 25px;
+}
+.about-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 34px;
+}
+.about-hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text);
+  font-size: 14px;
+  transition: color .3s, gap .3s;
+}
+.about-hero-link:hover { color: var(--gold-l); gap: 14px; }
+.about-hero-visual {
+  position: relative;
+  min-height: 470px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 28px;
+  overflow: hidden;
+  background: #101827;
+  box-shadow: 0 38px 100px rgba(0,0,0,.48), 0 0 0 9px rgba(255,255,255,.018);
+}
+.about-hero-visual > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% center;
+  opacity: .88;
+  transform: scale(1.025);
+}
+.about-hero-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4,8,15,.04) 22%, rgba(4,8,15,.18) 48%, rgba(4,8,15,.92) 100%), linear-gradient(90deg, rgba(4,8,15,.2), transparent 65%);
+}
+.about-visual-top {
+  position: absolute;
+  z-index: 1;
+  top: 22px;
+  left: 22px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 13px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 100px;
+  color: #fff;
+  background: rgba(5,9,17,.42);
+  backdrop-filter: blur(12px);
+  font-size: 10px;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+.about-visual-top i { width: 6px; height: 6px; border-radius: 50%; background: #79e2b2; box-shadow: 0 0 12px #79e2b2; }
+.about-visual-bottom {
+  position: absolute;
+  z-index: 1;
+  left: clamp(22px, 3vw, 34px);
+  right: clamp(22px, 3vw, 34px);
+  bottom: clamp(22px, 3vw, 34px);
+}
+.about-visual-bottom small {
+  display: block;
+  color: var(--gold-l);
+  font-size: 10px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.about-visual-bottom strong {
+  display: block;
+  max-width: 420px;
+  font-family: var(--head);
+  font-size: clamp(25px, 2.8vw, 38px);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+.about-visual-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 19px;
+}
+.about-visual-points span {
+  padding: 7px 11px;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 100px;
+  color: rgba(255,255,255,.86);
+  background: rgba(5,9,17,.35);
+  backdrop-filter: blur(10px);
+  font-size: 11px;
+}
+.about-hero-index {
+  position: absolute;
+  z-index: 2;
+  right: 22px;
+  top: 22px;
+  color: rgba(255,255,255,.75);
+  font-size: 10px;
+  letter-spacing: .18em;
+}
+.about-hero-scroll {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(50px, 7vw, 82px);
+  color: var(--dim);
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.about-hero-scroll::after { content: ""; width: 52px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
+@media (max-width: 900px) {
+  .about-hero { min-height: auto; padding-top: 132px; }
+  .about-hero-in { grid-template-columns: 1fr; gap: 42px; }
+  .about-hero-visual { min-height: 430px; }
+  .about-hero-title { max-width: 720px; }
+  .about-hero-scroll { display: none; }
+}
+@media (max-width: 600px) {
+  .about-hero { padding-top: 112px; padding-bottom: 62px; }
+  .about-crumb { margin-bottom: 28px; }
+  .about-hero-title { font-size: clamp(39px, 11vw, 54px); }
+  .about-hero-copy { margin-top: 18px; font-size: 15px; }
+  .about-hero-actions { gap: 18px; margin-top: 26px; }
+  .about-hero-actions .btn-primary { height: 48px; }
+  .about-hero-visual { min-height: 390px; border-radius: 21px; }
+  .about-visual-top { top: 14px; left: 14px; }
+  .about-hero-index { top: 23px; right: 15px; }
+  .about-visual-bottom { left: 19px; right: 19px; bottom: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-hero-visual > img { transform: none; }
+}
